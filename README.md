@@ -6,24 +6,24 @@
   <a href="https://www.linkedin.com/in/yi%C4%9Fit-okur-050b5b278"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="mailto:yigitokur@ieee.org"><img src="https://img.shields.io/badge/Email-0099CC?style=for-the-badge&logo=maildotru&logoColor=white" alt="Email"></a>
   <a href="https://yigitokur.me"><img src="https://img.shields.io/badge/Portfolio-1F2328?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
-  <a href="https://raw.githubusercontent.com/TurkishKEBAB/cv.pdf/main/Yigit_Okur_CV_v6.pdf"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-96660A?style=for-the-badge&logo=readdotcv&logoColor=white" alt="Résumé"></a>
+  <a href="https://raw.githubusercontent.com/TurkishKEBAB/cv.pdf/main/Yigit_Okur_CV_v8.pdf"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-96660A?style=for-the-badge&logo=readdotcv&logoColor=white" alt="Résumé"></a>
 </p>
 
 ```console
 $ whoami --verbose
 
-Yiğit Okur — third-year Software Engineering student, Işık University (2023–2027)
+Yiğit Okur — fourth-year Software Engineering student, Işık University (2023–2027)
 
-I build backend systems that hold up in production: clean architecture, real
-test coverage, and delivery pipelines that catch problems before users do.
-Java and Spring Boot by default; Python, FastAPI and Kubernetes by choice.
+I work on the parts other services depend on: service contracts, resilience,
+containerization, and tests that fail before users do. Java and Spring Boot
+on the enterprise side; Python and FastAPI when I own the service end to end.
 
-Most recently at NETAŞ, contributing production code to the KKTC E-Nüfus
-digitization programme inside a microservices estate.
+Two enterprise internships so far — NETAŞ (Spring Cloud microservices,
+KKTC E-Nüfus) and BGTS (7-service FastAPI platform, CaseForge).
 ```
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/TurkishKEBAB/TurkishKEBAB/main/assets/signal.svg" alt="1,550+ lines shipped to production at NETAŞ; 13 solvers registered in IşıkSchedule; 35+ technical events delivered at IEEE; ₺165K TÜBİTAK grant for the Sarkan UAV" width="100%">
+  <img src="https://raw.githubusercontent.com/TurkishKEBAB/TurkishKEBAB/main/assets/signal.svg" alt="240 live HTTP contract tests across 7 services at BGTS; about 1,000 students on IşıkSchedule; 35+ technical events delivered at IEEE; ₺165K TÜBİTAK grant for the Sarkan UAV" width="100%">
 </p>
 
 ---
@@ -34,21 +34,46 @@ digitization programme inside a microservices estate.
 $ stack --list --by-layer
 
 languages    Java · Python · C# · C++ · TypeScript · JavaScript · SQL · R
-backend      Spring Boot · Spring Security · Hibernate/JPA · FastAPI · Celery
-frontend     React · Next.js · Vue · Tailwind
-data         PostgreSQL · Redis · ElasticSearch · RabbitMQ
-platform     Docker · Kubernetes · AWS (EC2/S3) · Linux
-delivery     GitHub Actions · Azure DevOps · SonarQube · Maven · Gradle
-practice     OOP · design patterns · microservices · Agile/Scrum · JUnit · pytest
+backend      Spring Boot · Spring Cloud Config · Zuul · Hibernate/JPA · FastAPI · Pydantic · Celery
+frontend     React · Next.js · Vue · Streamlit · Electron · Tailwind
+data         PostgreSQL · Redis · ElasticSearch · Kibana · RabbitMQ · SQLite
+platform     Docker (multi-stage) · Nginx · Linux · Kubernetes & AWS (EC2/S3) — learning
+delivery     GitHub Actions · GitLab · Azure DevOps · SonarQube · CodeQL · Maven · Gradle
+quality      JUnit · pytest · Vitest · Playwright · contract testing · fault injection
+resilience   retry & backoff · circuit breakers · idempotency keys · correlation IDs · OpenAPI
 ```
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=java,spring,python,fastapi,cs,cpp,ts,js&perline=8" alt="Languages and frameworks">
   <br>
-  <img src="https://skillicons.dev/icons?i=docker,kubernetes,aws,postgres,redis,elasticsearch,rabbitmq,linux&perline=8" alt="Platform and data">
+  <img src="https://skillicons.dev/icons?i=docker,nginx,kubernetes,aws,postgres,redis,elasticsearch,rabbitmq,linux&perline=9" alt="Platform and data">
   <br>
-  <img src="https://skillicons.dev/icons?i=git,githubactions,azure,sonarqube,maven,gradle,idea,vscode&perline=8" alt="Delivery and tooling">
+  <img src="https://skillicons.dev/icons?i=git,githubactions,gitlab,azure,sonarqube,maven,gradle,idea,vscode&perline=9" alt="Delivery and tooling">
 </p>
+
+---
+
+## Recent work
+
+```console
+$ git log --oneline --author="Yiğit" -- internships/
+```
+
+**BGTS Teknoloji — Software Engineering Intern** &nbsp;`Aug 2026 – Sep 2026`
+CaseForge: 7 FastAPI microservices that turn project close-out PDFs into source-verified
+case studies in EN/DE/TR. Took over the Generator and Verifier services mid-project and:
+
+- moved the Reader → Vault → Generator → Verifier → Publisher flow from local JSON files to
+  **service-to-service HTTP**, with correlation IDs and a **fail-closed publish gate**
+- built a **240-case live HTTP contract suite** that runs all 7 services as real processes
+  with fault injection — it surfaced 15 boundary defects, 7 of which I fixed
+- added **retry with backoff** (idempotent calls only) and a **per-host circuit breaker**,
+  plus a **multi-stage Dockerfile** serving the React build from non-root Nginx
+
+**NETAŞ — Software Engineering Intern** &nbsp;`Jan 2026 – Feb 2026`
+KKTC E-Nüfus, a Spring Cloud microservices estate. Found a **UTC vs UTC+3 config mismatch**
+the client had missed and proved it with 600+ lines of tests; cut autocomplete query time
+by **~40%** with filtered backend lookups and Turkish-locale matching.
 
 ---
 
@@ -58,29 +83,32 @@ practice     OOP · design patterns · microservices · Agile/Scrum · JUnit · 
 $ ls -1 projects/
 ```
 
+**[Agentic IDE](https://github.com/TurkishKEBAB/Agentic-Ide)** — graduation thesis, now in active
+development. A safety-oriented AI coding editor where the agent works in a
+**plan → diff → approval → rollback** loop. The Electron + Monaco shell sits behind a hardened
+main-process workspace boundary (guarded IPC, strict CSP, protected files, atomic saves), and
+the repo ships with CodeQL, Gitleaks, OpenSSF Scorecard, Dependabot and Playwright E2E from day one.
+
 **[IşıkSchedule](https://github.com/TurkishKEBAB/isikschedule-web)** — a constraint-aware course
-scheduling platform, built as three repositories rather than one application.
-A heuristic engine generates conflict-free timetables for 5,000+ students while
-respecting prerequisites and instructor workloads.
+scheduling platform used by **~1,000 students**, built as three repositories rather than one
+application. **13 registered solvers** (GA, simulated annealing, tabu search, PSO, hybrid GA+SA)
+enforce ECTS, conflict and prerequisite rules; **86.97% test coverage**, SonarQube gate passed.
 &nbsp;&nbsp;`core` [engine](https://github.com/TurkishKEBAB/isikschedule-core) ·
 `web` [interface](https://github.com/TurkishKEBAB/isikschedule-web) ·
-`desktop` [client](https://github.com/TurkishKEBAB/isikschedule-desktop) with 13 registered solvers
-
-**[Agentic IDE](https://github.com/TurkishKEBAB/Agentic-Ide)** — graduation thesis prototype for a
-safety-oriented agentic development environment, focused on keeping autonomous
-coding agents inside reviewable, bounded actions.
+`desktop` [client](https://github.com/TurkishKEBAB/isikschedule-desktop)
 
 **[Portfolio Platform](https://github.com/TurkishKEBAB/Site)** — the FastAPI + Next.js system behind
-[yigitokur.me](https://yigitokur.me): PostgreSQL and Redis, JWT auth with refresh
-rotation, bilingual content, and a CI pipeline with coverage and SonarCloud gates.
+[yigitokur.me](https://yigitokur.me), **live**: PostgreSQL and Redis, JWT auth with refresh
+rotation, bilingual content, and a CI pipeline with coverage and SonarCloud gates —
+every security hotspot resolved before launch.
 
 <p align="center">
+  <a href="https://github.com/TurkishKEBAB/Agentic-Ide"><img src="https://github-readme-stats-fast.vercel.app/api/pin/?username=TurkishKEBAB&repo=Agentic-Ide&hide_border=true&bg_color=00000000&title_color=0099cc&text_color=737b86&icon_color=0099cc" alt="Agentic-Ide"></a>
   <a href="https://github.com/TurkishKEBAB/isikschedule-core"><img src="https://github-readme-stats-fast.vercel.app/api/pin/?username=TurkishKEBAB&repo=isikschedule-core&hide_border=true&bg_color=00000000&title_color=0099cc&text_color=737b86&icon_color=0099cc" alt="isikschedule-core"></a>
-  <a href="https://github.com/TurkishKEBAB/isikschedule-web"><img src="https://github-readme-stats-fast.vercel.app/api/pin/?username=TurkishKEBAB&repo=isikschedule-web&hide_border=true&bg_color=00000000&title_color=0099cc&text_color=737b86&icon_color=0099cc" alt="isikschedule-web"></a>
 </p>
 <p align="center">
+  <a href="https://github.com/TurkishKEBAB/isikschedule-web"><img src="https://github-readme-stats-fast.vercel.app/api/pin/?username=TurkishKEBAB&repo=isikschedule-web&hide_border=true&bg_color=00000000&title_color=0099cc&text_color=737b86&icon_color=0099cc" alt="isikschedule-web"></a>
   <a href="https://github.com/TurkishKEBAB/isikschedule-desktop"><img src="https://github-readme-stats-fast.vercel.app/api/pin/?username=TurkishKEBAB&repo=isikschedule-desktop&hide_border=true&bg_color=00000000&title_color=0099cc&text_color=737b86&icon_color=0099cc" alt="isikschedule-desktop"></a>
-  <a href="https://github.com/TurkishKEBAB/Agentic-Ide"><img src="https://github-readme-stats-fast.vercel.app/api/pin/?username=TurkishKEBAB&repo=Agentic-Ide&hide_border=true&bg_color=00000000&title_color=0099cc&text_color=737b86&icon_color=0099cc" alt="Agentic-Ide"></a>
 </p>
 <p align="center">
   <a href="https://github.com/TurkishKEBAB/Site"><img src="https://github-readme-stats-fast.vercel.app/api/pin/?username=TurkishKEBAB&repo=Site&hide_border=true&bg_color=00000000&title_color=0099cc&text_color=737b86&icon_color=0099cc" alt="Site"></a>
@@ -141,16 +169,18 @@ $ wakatime --summary
 <sub>These figures cover public repositories and commit attribution on GitHub only.</sub>
 
 ---
+
 ## Currently
 
 ```console
 $ status
 
-focus       microservices architecture, cloud infrastructure, delivery automation
-studying    automata & formal languages · computer networks · operating systems
-            software validation & verification · advanced mathematics
+building    Agentic IDE — thesis prototype, approval-gated agent loop
+focus       service contracts, resilience patterns, cloud & delivery automation
+learning    Kubernetes · AWS · Terraform
 teaching    student assistant, CSE department — OOP lab supervision
 research    AdaLab, Academic Data Analytics Lab — AI and data analytics support
+leading     IEEE Işık Student Branch — Vice President
 ```
 
 ---
@@ -160,17 +190,19 @@ research    AdaLab, Academic Data Analytics Lab — AI and data analytics suppor
 ```console
 $ cat looking-for.txt
 
-Internships where I can own backend services in the Java/Spring ecosystem,
-build cloud infrastructure, or work on delivery pipelines — somewhere with a
-rigorous code review culture and senior engineers worth learning from.
+Part-time or junior roles — and long-term or voluntary internships — where I
+can own backend services, build cloud infrastructure, or harden delivery
+pipelines. Somewhere with a rigorous code review culture and senior engineers
+worth learning from.
 
-location      İstanbul, Türkiye · remote-friendly
+roles         backend (Java/Spring · Python/FastAPI) · platform · DevOps · QA automation
+location      İstanbul, Türkiye · remote · hybrid · on-site
 availability  part-time during term · full-time over the summer
 ```
 
 <p align="center">
   <a href="mailto:yigitokur@ieee.org"><img src="https://img.shields.io/badge/Get_in_touch-0099CC?style=for-the-badge&logo=minutemailer&logoColor=white" alt="Get in touch"></a>
-  <a href="https://raw.githubusercontent.com/TurkishKEBAB/cv.pdf/main/Yigit_Okur_CV_v6.pdf"><img src="https://img.shields.io/badge/Download_r%C3%A9sum%C3%A9-96660A?style=for-the-badge&logo=readdotcv&logoColor=white" alt="Download résumé"></a>
+  <a href="https://raw.githubusercontent.com/TurkishKEBAB/cv.pdf/main/Yigit_Okur_CV_v8.pdf"><img src="https://img.shields.io/badge/Download_r%C3%A9sum%C3%A9-96660A?style=for-the-badge&logo=readdotcv&logoColor=white" alt="Download résumé"></a>
 </p>
 
 ---
@@ -186,8 +218,9 @@ EMONER** and reached the **Houston World Championship Finals in 2019**, which is
 where I learned what a deadline and a shared codebase actually feel like.
 
 University turned that into structure — object-oriented design, then distributed
-systems, then the delivery pipelines that keep them honest. The through-line has
-been the same the whole way: build the thing properly, then prove it works.
+systems, then the delivery pipelines that keep them honest. Two internships later,
+the lesson is the same one I keep relearning: a feature working in its own module
+is not enough; the real work is the boundaries services trust each other across.
 
 Outside engineering, I take singing lessons. It uses a completely different part
 of my head, and I think that is the point.
@@ -195,55 +228,87 @@ of my head, and I think that is the point.
 </details>
 
 <details>
-<summary><b>Experience</b> — NETAŞ, Arch of Sigma, IEEE, Sarkan UAV</summary>
+<summary><b>Experience</b> — BGTS, NETAŞ, AdaLab, Işık CSE, Arch of Sigma, IEEE, Sarkan UAV</summary>
 
 <br>
 
-### NETAŞ — Web Development Intern
+### BGTS Teknoloji ve Yazılım A.Ş. — Software Engineering Intern
+`Aug 2026 – Sep 2026` · İTÜ ARI Teknokent
+
+Owned the Generator and Verifier services of **CaseForge**, a 7-service FastAPI
+platform. Closed a trust-boundary gap so the Verifier reads source records only from
+the Vault system of record, migrated the end-to-end flow to service-to-service HTTP,
+built a 240-case live contract suite with fault injection, added retry and circuit
+breaking to the shared client, wrote a multi-stage Docker + Nginx image, and
+documented the APIs in OpenAPI with a schema-drift check. 4 PRs authored, merge
+conflicts resolved on 7 teammate PRs after the architecture change.
+
+### NETAŞ Telekomünikasyon A.Ş. — Software Engineering Intern
 `Jan 2026 – Feb 2026`
 
-Contributed production code to the **KKTC E-Nüfus** digitization programme,
-building full-stack modules inside a microservices architecture. Engineered
-performance optimizations for JSF/PrimeFaces autocomplete components, developed
-dynamic frontend features with **Vue.js** and **Java Spring Boot**, and
-implemented regression testing for timezone defects.
+Contributed to the **KKTC E-Nüfus** programme inside a Spring Cloud Config + Zuul
+microservices estate (Redis, RabbitMQ, PostgreSQL, ELK). Found and proved a v1/v2
+timezone mismatch with 600+ lines of tests, optimized JSF/PrimeFaces autocomplete
+by ~40%, and built date-aware address resolution and Vue.js i18n features.
+4 Jira tickets delivered through GitLab merge requests and code review.
+
+### AdaLab, Academic Data Analytics Lab — Research Assistant
+`Dec 2025 – Present`
+
+Supporting faculty AI and data analytics research with data processing pipelines
+and algorithm evaluation.
+
+### Işık University, CSE Department — Student Assistant
+`Feb 2024 – Present`
+
+Mentoring students in OOP lab sessions and reviewing their code for clean-code and
+design fundamentals.
 
 ### Arch of Sigma — Project Management Intern (Remote)
-`Oct 2025 – Present`
+`Nov 2025 – Jan 2026`
 
-Supporting project managers across architecture and engineering projects in
-Türkiye and the Balkans — planning, documentation, and task tracking for
-industrial design and cross-border product development.
+Tracked deliverables, milestones and technical documentation for architecture and
+engineering projects across Türkiye and the Balkans; picked up SketchUp and Rhino 3D
+to work with the design team.
 
-### IEEE Işık Student Branch — Vice President
-`2025`
+### IEEE Işık Student Branch — Vice President & Project Coordinator
+`Nov 2025 – Present`
 
-Progressed from Project Coordinator to **Vice President**. Planned and delivered
-**35+ technical events** — workshops, talks, bootcamps — reaching **500+ students**.
-Organized the week-long national **IEEEXtreme'24 Programming Camp** and served on
-the organization committee for the **SIU 2025** conference.
+Delivered **35+ technical events** — workshops, hackathons, industry talks — reaching
+**1,100+ students**. Initiated and organized a campus seminar by **Dropbox CTO
+Ali Daşdan** (Apr 2026) with the Faculty of Engineering and Natural Sciences. Earlier:
+lead organizer of the national **IEEEXtreme'24 Programming Camp** and organization
+committee member of **SIU 2025**.
 
-### Sarkan UAV — Software Team Lead & Project Coordinator
+### Sarkan UAV (Teknofest) — Software Team Lead & Project Coordinator
+`May 2024 – May 2025`
 
-Secured and managed a **₺165,000 TÜBİTAK grant** plus corporate sponsorship, for a
-total budget of roughly ₺200,000. Led the software lifecycle for a defense-focused
-UAV platform, building telemetry systems and anti-jamming control algorithms in
+Ranked **3rd of 700+ projects** in preliminary evaluation. Secured and managed a
+**₺165,000 TÜBİTAK grant** plus Savronik sponsorship, for a total budget of roughly
+₺200,000. Led software for telemetry systems and anti-jamming control algorithms in
 Python.
 
 </details>
 
 <details>
-<summary><b>Achievements &amp; certifications</b></summary>
+<summary><b>Achievements, certifications &amp; memberships</b></summary>
 
 <br>
 
+- **Dropbox CTO Ali Daşdan on campus** — initiated and organized the seminar, Apr 2026
 - **TÜBİTAK grant recipient** — ₺165,000 plus corporate sponsors, Sarkan UAV defense project
+- **Teknofest** — 3rd of 700+ projects in preliminary evaluation
 - **FRC Houston World Championship Finalist**, 2019 — Team 7840 EMONER
-- **IEEEXtreme'24 Camp Organizer** — national programming bootcamp hosted at Işık University
+- **IEEEXtreme'24 Camp Lead Organizer** — national programming bootcamp hosted at Işık University
 - **SIU 2025 Conference Committee** — IEEE signal processing and communications conference
 
-**Certifications** — DevSecOps · Miuul Machine Learning Bootcamp · TalentCoders TechCamp ·
-C Programming, C ve Sistem Programcıları Derneği · Cambridge C1 English
+**Certifications** — Linux for Cloud & DevOps Engineers · Master System Design & Software
+Architecture · Complete Networking Fundamentals (CCNA prep) · DevSecOps · Miuul AI & Machine
+Learning Bootcamp · TalentCoders TechCamp · Java Programming, C ve Sistem Programcıları
+Derneği · Cambridge C1 English
+
+**Memberships** — TMMOB Chamber of Computer Engineers (BMO), young member · IEEE CS, AESS,
+EMBS, RAS · Türkiye Java Community
 
 </details>
 
